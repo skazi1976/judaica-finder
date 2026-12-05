@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "judaicafinder": {
+      "type": "http",
+      "url": "https://judaicafinder.com/mcp"
+    }
+  }
+}
