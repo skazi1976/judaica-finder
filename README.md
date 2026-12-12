@@ -1,6 +1,6 @@
 # Judaica Finder: Judaica and Jewish gift search for AI assistants (remote MCP server)
 
-Search Judaica and Jewish gifts on AliExpress from Claude, ChatGPT, Cursor, VS Code, Cline or any MCP client, with prices in the shopper's currency and labels for what a listing cannot prove, and read Judaica Finder's buying guides: mezuzah case vs kosher mezuzah, Hanukkah dates 2026-2028, Hebrew name necklace spelling, kippah sizes, bar mitzvah and wedding gifts.
+Search Judaica and Jewish gifts on AliExpress from Claude, ChatGPT, Cursor, VS Code, Cline or any MCP client, with prices in the shopper's currency and labels for what a listing cannot prove, and read Judaica Finder's buying guides: mezuzah case vs kosher mezuzah, Hanukkah dates 2026-2028, Hebrew name necklace spelling, kippah sizes, bar mitzvah and wedding gifts, Shabbat and Passover items, the Jewish holidays 2027-2028. And get the Hebrew blessings for Shabbat and the holidays, with transliteration and English.
 
 - **Endpoint:** `https://judaicafinder.com/mcp` (Streamable HTTP)
 - **No install, no account, no API key:** a hosted, read-only server
@@ -44,7 +44,7 @@ See [llms-install.md](llms-install.md) for step-by-step instructions an AI agent
 
 ## Tools
 
-All three tools are read-only.
+All four tools are read-only.
 
 ### `search_judaica`
 
@@ -58,10 +58,19 @@ All three tools are read-only.
 Returns listings with price in the delivery country's currency, orders, feedback, image, link and labels, plus a link to all results on judaicafinder.com.
 
 ### `search_guides`
-Searches the site's buying guides and category pages (mezuzah, Hanukkah dates, Star of David metals and chain length, chai meaning, the hamsa, Hebrew name spelling, kippahs, bar and bat mitzvah gifts, wedding gifts, Purim 2027, what Judaica to buy or not buy on AliExpress).
+Searches the site's buying guides and category pages (mezuzah, Hanukkah dates, Star of David metals and chain length, chai meaning, the hamsa, Hebrew name spelling, kippahs, bar and bat mitzvah gifts, wedding gifts, Purim 2027, what Judaica to buy or not buy on AliExpress, the Jewish holidays 2027-2028, Shabbat and Passover items such as kiddush cups, candlesticks, challah boards, washing cups, havdalah sets and seder plates, holiday greetings, candle lighting blessings and holiday prayers). Most guides are also in French, Spanish and Hebrew.
 
 ### `get_guide`
 Returns one page as Markdown, by a URL from `search_guides`.
+
+### `get_blessing`
+
+| Parameter | Type | Notes |
+|---|---|---|
+| `query` | string, **required** | The occasion or blessing, in English or Hebrew: "shabbat candles", "festival candles", "hanukkah", "kiddush", "challah", "havdalah", "four questions", "ברכה על נרות שבת" |
+| `max_results` | integer | 1-10, default 3 |
+
+Returns the blessing or short prayer in Hebrew with vowels, a transliteration and an English translation, with when it is said and the guide it comes from. Covers candle lighting for Shabbat, festivals, Yom Kippur and Hanukkah, Shehecheyanu, kiddush, hamotzi, washing the hands, fruit and the Rosh Hashanah apple, shofar, sukkah, lulav, the search for chametz, matzah, maror, the Omer, havdalah, the Shema, Lecha Dodi, Shalom Aleichem, Avinu Malkeinu and the Four Questions. The wording is the common Ashkenazi one with Sephardi and Chabad differences noted, checked against published siddurim; the divine name is written ה' and read Adonai.
 
 ## Prompts
 
